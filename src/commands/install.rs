@@ -3,8 +3,11 @@ use std::path::{Path, PathBuf};
 
 const CLAUDE_SKILL_TEMPLATE: &str = include_str!("../templates/claude_skill.md");
 const OPENCODE_SKILL_TEMPLATE: &str = include_str!("../templates/opencode_skill.md");
+const KIROCLI_SKILL_TEMPLATE: &str = include_str!("../templates/kiro_skill.md");
 const CLAUDE_MD_SNIPPET: &str = include_str!("../templates/claude_md_snippet.md");
 const AGENTS_MD_SNIPPET: &str = include_str!("../templates/agents_md_snippet.md");
+const KIROCLI_MD_SNIPPET: &str = include_str!("../templates/kiro_md_snippet.md");
+
 
 const BEGIN_MARKER: &str = "[//]: # (BEGIN:amnesia)";
 const END_MARKER: &str = "[//]: # (END:amnesia)";
@@ -48,6 +51,11 @@ pub fn run(mode: Mode) -> Result<(), Box<dyn std::error::Error>> {
             kind: TargetKind::FullFile { content: OPENCODE_SKILL_TEMPLATE },
         },
         Target {
+            label: "Kiro cli skill",
+            path: home.join(".kiro/skills/amnesia/SKILL.md"),
+            kind: TargetKind::Inject { snippet: KIROCLI_SKILL_TEMPLATE },
+        },
+        Target {
             label: "Claude Code CLAUDE.md",
             path: home.join(".claude/CLAUDE.md"),
             kind: TargetKind::Inject { snippet: CLAUDE_MD_SNIPPET },
@@ -56,6 +64,11 @@ pub fn run(mode: Mode) -> Result<(), Box<dyn std::error::Error>> {
             label: "OpenCode AGENTS.md",
             path: home.join(".config/opencode/AGENTS.md"),
             kind: TargetKind::Inject { snippet: AGENTS_MD_SNIPPET },
+        },
+        Target {
+            label: "Kiro cli KIRO.md",
+            path: home.join(".kiro/steering/KIRO.md"),
+            kind: TargetKind::Inject { snippet: KIROCLI_MD_SNIPPET },
         },
     ];
 

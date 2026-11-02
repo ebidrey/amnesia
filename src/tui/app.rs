@@ -3,7 +3,7 @@ use ulid::Ulid;
 
 use crate::{config, model::Session, projects, sessions};
 
-const KNOWN_ORCHESTRATORS: &[&str] = &["claude", "opencode", "cursor", "aider", "goose"];
+const KNOWN_ORCHESTRATORS: &[&str] = &["claude", "opencode", "kiro-cli", "cursor", "aider", "goose"];
 
 #[derive(Debug, PartialEq, Clone, Copy)]
 pub enum Tab {
