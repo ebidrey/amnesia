@@ -13,6 +13,7 @@ use clap::{Parser, Subcommand};
 use commands::get::GetArgs;
 use commands::recent::RecentArgs;
 use commands::save::SaveArgs;
+use commands::retract::RetractArgs;
 use commands::search::SearchArgs;
 use commands::sessions::SessionsArgs;
 use model::OpType;
@@ -85,6 +86,14 @@ enum Command {
         #[arg(long)]
         session: Option<String>,
     },
+
+    Retract {
+        id: String,
+
+        #[arg(long)]
+        by: Option<String>,
+    },
+
 
     /// Retrieve full content of a specific observation by id prefix
     Get { id: String },
@@ -199,6 +208,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 id_path,
             )?;
         }
+
+        Command::Retract { id, by } => {
+            commands::retract::run(RetractArgs { id, by }, &store_path, id_path);
+        } 
 
         Command::Get { id } => {
             commands::get::run(GetArgs { id_prefix: id }, &store_path, id_path)?;
