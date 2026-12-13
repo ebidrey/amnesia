@@ -12,6 +12,12 @@ pub fn run(
     store_path: &Path,
     identity_path: Option<&Path>,
 ) -> Result<(), Box<dyn std::error::Error>> {
-    println!("Retract");
+    println!("retracting id: {}", args.id);
+    match args.by {
+        Some(by) => println!("by: {}", by),
+        None => (),
+    }
+    println!("store_path: {:?}", store_path);
+    println!("identity_path: {:?}", identity_path);
     Ok(())
 }

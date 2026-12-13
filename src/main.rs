@@ -210,7 +210,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
 
         Command::Retract { id, by } => {
-            commands::retract::run(RetractArgs { id, by }, &store_path, id_path);
+            commands::retract::run(RetractArgs { id, by }, &store_path, id_path)?;
         } 
 
         Command::Get { id } => {
