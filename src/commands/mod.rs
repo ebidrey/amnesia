@@ -1,4 +1,3 @@
-pub mod encrypt;
 pub mod get;
 pub mod install;
 pub mod migrate;

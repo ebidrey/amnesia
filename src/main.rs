@@ -7,6 +7,7 @@ mod projects;
 mod sessions;
 mod store;
 mod tui;
+mod utils;
 
 use clap::{Parser, Subcommand};
 
@@ -87,13 +88,14 @@ enum Command {
         session: Option<String>,
     },
 
+    /// Retract previous observation by ID, allow replacing by another one
     Retract {
         id: String,
 
+        /// Observation that will replace the retracted one
         #[arg(long)]
         by: Option<String>,
     },
-
 
     /// Retrieve full content of a specific observation by id prefix
     Get { id: String },
@@ -148,7 +150,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let cli = Cli::parse();
 
     let identity_path = config::age_identity_path();
-    commands::encrypt::ensure_identity(&identity_path)?;
+    utils::encrypt::ensure_identity(&identity_path)?;
 
     if cli.command.is_none() {
         tui::run()?;

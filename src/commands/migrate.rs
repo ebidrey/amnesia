@@ -2,7 +2,7 @@ use std::fs::{self, File};
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 
-use crate::commands::encrypt;
+use crate::utils::encrypt;
 
 /// Re-encrypt a store file in place: plaintext lines become encrypted, already-encrypted lines
 /// are left as-is. Returns the number of lines that were migrated.
@@ -59,7 +59,7 @@ pub fn run(store_path: &Path, identity_path: &Path) -> Result<(), Box<dyn std::e
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::commands::encrypt::ensure_identity;
+    use crate::utils::encrypt::ensure_identity;
     use crate::model::{Observation, OpType};
     use crate::store;
     use tempfile::tempdir;

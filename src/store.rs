@@ -53,7 +53,7 @@ pub fn load_encrypted(path: &Path, identity_path: &Path) -> StoreResult<Vec<Obse
         return Ok(vec![]);
     }
 
-    let identity = crate::commands::encrypt::load_identity(identity_path)?;
+    let identity = crate::utils::encrypt::load_identity(identity_path)?;
     let file = File::open(path)?;
     let reader = BufReader::new(file);
     let mut observations = Vec::new();
@@ -67,7 +67,7 @@ pub fn load_encrypted(path: &Path, identity_path: &Path) -> StoreResult<Vec<Obse
         let json = if line.starts_with('{') {
             line // backward compat: plaintext JSON
         } else {
-            crate::commands::encrypt::decrypt_with(&line, &identity)?
+            crate::utils::encrypt::decrypt_with(&line, &identity)?
         };
 
         let obs: Observation = serde_json::from_str(&json)?;
@@ -84,10 +84,10 @@ pub fn append_encrypted(
 ) -> StoreResult<()> {
     ensure_parent(path)?;
 
-    let identity = crate::commands::encrypt::load_identity(identity_path)?;
+    let identity = crate::utils::encrypt::load_identity(identity_path)?;
     let mut file = OpenOptions::new().create(true).append(true).open(path)?;
     let json = serde_json::to_string(obs)?;
-    let encrypted = crate::commands::encrypt::encrypt_with(&json, &identity)?;
+    let encrypted = crate::utils::encrypt::encrypt_with(&json, &identity)?;
     writeln!(file, "{}", encrypted)?;
 
     Ok(())
@@ -190,7 +190,7 @@ mod tests {
     fn encrypted_round_trip() {
         let dir = tempfile::tempdir().unwrap();
         let key_path = dir.path().join("test.key");
-        crate::commands::encrypt::ensure_identity(&key_path).unwrap();
+        crate::utils::encrypt::ensure_identity(&key_path).unwrap();
 
         let store_path = dir.path().join("store.ndjson");
         let obs = sample("01A", OpType::Bugfix);
@@ -210,7 +210,7 @@ mod tests {
     fn encrypted_load_reads_plaintext_lines() {
         let dir = tempfile::tempdir().unwrap();
         let key_path = dir.path().join("test.key");
-        crate::commands::encrypt::ensure_identity(&key_path).unwrap();
+        crate::utils::encrypt::ensure_identity(&key_path).unwrap();
 
         let store_path = dir.path().join("store.ndjson");
         let obs = sample("01A", OpType::Bugfix);

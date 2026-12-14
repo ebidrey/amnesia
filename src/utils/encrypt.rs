@@ -37,6 +37,7 @@ pub fn ensure_identity(identity_path: &Path) -> Result<(), Box<dyn std::error::E
 /// Parse the x25519 identity (secret key) from an age key file.
 pub fn load_identity(identity_path: &Path) -> Result<x25519::Identity, Box<dyn std::error::Error>> {
     let content = fs::read_to_string(identity_path)?;
+    println!("{}", content);
     for line in content.lines() {
         let trimmed = line.trim();
         if trimmed.starts_with("AGE-SECRET-KEY-") {
